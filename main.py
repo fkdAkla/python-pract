@@ -64,7 +64,7 @@ def load_data(fname):
                 x.get("start_date", "none"),
                 x.get("end_date", "none"),
                 x.get("organizer", "none"),
-                x.get("participants", "none"),
+                x.get("participants", []),
                 price,
                 x.get("status", "none")
             ))
@@ -78,7 +78,7 @@ def load_data(fname):
                 x.get("start_date", "none"),
                 x.get("end_date", "none"),
                 x.get("organizer", "none"),
-                x.get("participants", "none"),
+                x.get("participants", []),
                 price,
                 x.get("status", "none")
             ))
