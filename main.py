@@ -1,7 +1,8 @@
 import json
 
+from abc import ABC, abstractmethod
 
-class Event:
+class Event(ABC):
     def __init__(self, event_id, event_name, event_type, city, start_date, end_date, organizer, participants, ticket_price, status):
         self.__event_id = event_id
         self.event_name = event_name
@@ -17,6 +18,18 @@ class Event:
     @property
     def get_event_id(self):
         return self.__event_id
+
+    @abstractmethod
+    def calculate_revenue(self):
+        pass
+
+class PaidEvent(Event):
+    def calculate_revenue(self):
+        return self.ticket_price * len(self.participants)
+
+class FreeEvent(Event):
+    def calculate_revenue(self):
+            return 0
 
 def load_data(fname):
 
@@ -38,20 +51,37 @@ def load_data(fname):
 
     for x in data:
         x:dict = x
-        res.append(
-        Event(
-            x.get("event_id", "none"),
-            x.get("event_name", "none"),
-            x.get("event_type", "none"),
-            x.get("city", "none"),
-            x.get("start_date", "none"),
-            x.get("end_date", "none"),
-            x.get("organizer", "none"),
-            x.get("participants", "none"),
-            x.get("ticket_price", "none"),
-            x.get("status", "none")
-        )
-    )
+
+        price = x.get("ticket_price", 0)
+
+        if price > 0:
+            res.append(
+            PaidEvent(
+                x.get("event_id", "none"),
+                x.get("event_name", "none"),
+                x.get("event_type", "none"),
+                x.get("city", "none"),
+                x.get("start_date", "none"),
+                x.get("end_date", "none"),
+                x.get("organizer", "none"),
+                x.get("participants", "none"),
+                price,
+                x.get("status", "none")
+            ))
+        else:
+            res.append(
+            FreeEvent(
+                x.get("event_id", "none"),
+                x.get("event_name", "none"),
+                x.get("event_type", "none"),
+                x.get("city", "none"),
+                x.get("start_date", "none"),
+                x.get("end_date", "none"),
+                x.get("organizer", "none"),
+                x.get("participants", "none"),
+                price,
+                x.get("status", "none")
+            ))
 
     return res
     
@@ -75,7 +105,7 @@ def process_data(data):
 
         if event.status == "Completed":
             city_current_earn = total_earned_per_city.get(event.city, 0)
-            total_earned_per_city[event.city] = city_current_earn + event.ticket_price * len(event.participants)
+            total_earned_per_city[event.city] = city_current_earn + event.calculate_revenue()
 
             for prt in event.participants:
                 current_ev_count = participant_events_count.get(prt, 0)
