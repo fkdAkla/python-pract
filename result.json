@@ -1,0 +1,52 @@
+{
+    "event_types_count": {
+        "Conference": 9,
+        "Workshop": 3,
+        "Meetup": 5,
+        "Hackathon": 4,
+        "Seminar": 3
+    },
+    "event_statuses_count": {
+        "Completed": 20,
+        "Scheduled": 2,
+        "Canceled": 2
+    },
+    "total_earned_per_city": {
+        "Berlin": 4482.96,
+        "London": 3091.5,
+        "Amsterdam": 1575.0,
+        "Lisbon": 1020.0,
+        "Prague": 1860.0,
+        "Vienna": 2940.0
+    },
+    "highest_earn_city": {
+        "city_name": "Berlin",
+        "city_earn": 4482.96
+    },
+    "highest_attended_events": {
+        "participant_name": "Shelby",
+        "events_count": 6
+    },
+    "organizer_info": {
+        "Gordon": {
+            "completed_events_count": 4,
+            "total_participants_count": 14
+        },
+        "Lizette": {
+            "completed_events_count": 4,
+            "total_participants_count": 13
+        },
+        "Hermine": {
+            "completed_events_count": 5,
+            "total_participants_count": 15
+        },
+        "Vince": {
+            "completed_events_count": 3,
+            "total_participants_count": 10
+        },
+        "Marta": {
+            "completed_events_count": 4,
+            "total_participants_count": 12
+        }
+    }
+}
